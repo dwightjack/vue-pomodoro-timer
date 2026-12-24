@@ -1,6 +1,6 @@
 import { test as base, expect, Page, Locator } from '@playwright/test';
 import { Interval, IntervalType } from '../../src/types';
-import { uid } from 'uid';
+import { randomUUID } from 'node:crypto';
 
 export const mockInterval = (
   type: IntervalType,
@@ -8,7 +8,7 @@ export const mockInterval = (
 ): Interval => ({
   type,
   duration: duration * 60 * 1000,
-  id: uid(),
+  id: randomUUID(),
 });
 
 export class AppPage {
