@@ -1,7 +1,6 @@
 import { defineConfig, Plugin } from 'vite';
 import { join } from 'path';
 import vue from '@vitejs/plugin-vue';
-import svgLoader from 'vite-svg-loader';
 import { VitePWA } from 'vite-plugin-pwa';
 import tailwindcss from '@tailwindcss/vite';
 import Icons from 'unplugin-icons/vite';
@@ -27,7 +26,6 @@ export default defineConfig({
     vue(),
     htmlPlugin(),
     tailwindcss(),
-    svgLoader(),
     Icons({
       compiler: 'vue3',
       defaultClass: 'inline-flex aspect-square w-[1em] fill-current',

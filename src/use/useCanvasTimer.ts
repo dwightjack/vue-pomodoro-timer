@@ -1,4 +1,4 @@
-import { MaybeRef, ref, unref } from 'vue';
+import { type MaybeRef, ref, unref } from 'vue';
 
 const FAVICON_PATH = new Path2D(
   'M84 62.268C85.3333 63.0378 85.3333 64.9622 84 65.732L54 83.0526C52.6667 83.8224 51 82.8601 51 81.3205L51 46.6795C51 45.1399 52.6667 44.1776 54 44.9474L84 62.268Z',

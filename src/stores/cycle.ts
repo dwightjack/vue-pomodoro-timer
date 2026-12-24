@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
-import { computed, ref, watch } from 'vue';
-import { Interval, IntervalType } from '@/types';
+import { computed, ref, watch, useId } from 'vue';
+import { type Interval, IntervalType } from '@/types';
 import { useStorage } from '@vueuse/core';
 import { getMinutes, getSeconds, uniqId } from '@/utils';
 
@@ -9,7 +9,7 @@ export const useCycle = defineStore('cycle', () => {
     {
       type: IntervalType.Work,
       duration: 45 * 60 * 1000,
-      id: uniqId([]),
+      id: useId(),
     },
   ]);
 
