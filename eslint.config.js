@@ -1,17 +1,24 @@
+import { defineConfig } from 'eslint/config';
 import js from '@eslint/js';
+import globals from 'globals';
 import vue from 'eslint-plugin-vue';
 import ts from 'typescript-eslint';
 import vueParser from 'vue-eslint-parser';
 
-export default ts.config(
-  js.configs.recommended,
-  ...ts.configs.recommended,
-  ...ts.configs.stylistic,
-  ...vue.configs['flat/recommended'],
+export default defineConfig(
   {
-    files: ['**/*.vue'],
+    files: ['**/*.{ts,vue}'],
+    extends: [
+      js.configs.recommended,
+      ...ts.configs.recommended,
+      ...ts.configs.stylistic,
+      ...vue.configs['flat/recommended'],
+    ],
     languageOptions: {
       parser: vueParser,
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: globals.browser,
       parserOptions: {
         parser: ts.parser,
       },
@@ -37,6 +44,7 @@ export default ts.config(
   },
   {
     files: ['*.js', '**/*.js'],
+    extends: [js.configs.recommended],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',

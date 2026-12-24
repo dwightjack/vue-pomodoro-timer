@@ -26,5 +26,6 @@
     "**/node_modules/*/**": true
   },
   "typescript.tsdk": "node_modules/typescript/lib",
-  "cssVariables.lookupFiles": ["node_modules/tailwindcss/theme.css"]
+  "cssVariables.lookupFiles": ["node_modules/tailwindcss/theme.css"],
+  "js/ts.tsdk.path": "node_modules/typescript/lib"
 }

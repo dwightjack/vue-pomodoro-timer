@@ -18,7 +18,7 @@ import {
   onWatcherCleanup,
 } from 'vue';
 import { useRegisterSW } from 'virtual:pwa-register/vue';
-import { Status, Interval, IntervalType } from '@/types';
+import { Status, type Interval, IntervalType } from '@/types';
 import { useMain } from '@/stores/main';
 import { useCycle } from '@/stores/cycle';
 import { useTicker } from '@/use/ticker';
