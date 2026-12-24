@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 import { computed, ref, watch, useId } from 'vue';
 import { type Interval, IntervalType } from '@/types';
 import { useStorage } from '@vueuse/core';
-import { getMinutes, getSeconds, uniqId } from '@/utils';
+import { getMinutes, getSeconds } from '@/utils';
 
 export const useCycle = defineStore('cycle', () => {
   const intervals = useStorage<Interval[]>('intervals', [
@@ -18,7 +18,6 @@ export const useCycle = defineStore('cycle', () => {
 
   const currentInterval = computed(() => intervals.value[current.value]);
   const currentCountdown = computed(() => countdowns.value[current.value]);
-  const ids = computed(() => intervals.value.map(({ id }) => id));
 
   const currentCountdownLabel = computed(() => {
     const mins = getMinutes(currentCountdown.value);
@@ -75,9 +74,8 @@ export const useCycle = defineStore('cycle', () => {
     currentCountdown,
     currentCountdownLabel,
     intervals,
-    ids,
     createInterval() {
-      const id = uniqId(ids.value);
+      const id = useId();
       return {
         type: IntervalType.Work,
         duration: 0,

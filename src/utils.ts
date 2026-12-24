@@ -1,4 +1,3 @@
-import { uid } from 'uid';
 import { IntervalType } from '@/types';
 import { unref, type MaybeRef } from 'vue';
 
@@ -11,16 +10,6 @@ export const minutesToMs = (v: number) => v * 60 * 1000;
 export const clone = <T extends MaybeRef<any[]>>(input: T) => [
   ...unref(input).map((i) => ({ ...i })),
 ];
-
-export function uniqId(existing: string[]) {
-  let id = uid();
-  let iterations = 10;
-  while (existing.includes(id) && iterations) {
-    id = uid();
-    iterations -= 1;
-  }
-  return id;
-}
 
 export function formatTime(ms: number) {
   const minutes = toString(getMinutes(ms));
